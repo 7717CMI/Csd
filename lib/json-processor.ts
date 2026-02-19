@@ -1440,9 +1440,9 @@ export async function processJsonDataAsync(
     
     // Build metadata
     const metadata: Metadata = {
-      market_name: 'Medtech & Biopharma Device CMO/CDMO Market',
+      market_name: 'CSD & Beer Glass Bottles Packaging',
       market_type: 'Market Analysis',
-      industry: 'Chemicals & Materials',
+      industry: 'Packaging & Materials',
       years: allYears,
       start_year: startYear,
       base_year: baseYear,

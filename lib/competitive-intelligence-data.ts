@@ -193,177 +193,177 @@ export async function loadCompetitiveIntelligenceData(): Promise<CompetitiveInte
   }
 }
 
-// Top pharmaceutical companies in head and neck cancer drugs market
+// Top companies in India Glass Bottle Market
 const companies = [
-  'Gaudron Bedstar',
-  'Kandeltam',
-  'Hebei Xing Chemical',
-  'Hubei Jingchan Chutkan',
-  'Vishno Barium (V.C.)',
-  'Jiaxinxi Anheng Jianghua',
-  'Nippon Chemical Industrial',
-  'Sakai Chemical Industry',
+  'Hindustan National Glass',
+  'Piramal Glass',
+  'AGI Glaspac',
+  'Borosil Glass Works',
+  'Empire Industries',
+  'Asahi India Glass',
+  'La Opala RG',
+  'Haldyn Glass',
   'Others'
 ]
 
 // Company colors using the enterprise palette
 const companyColors: Record<string, string> = {
-  'Gaudron Bedstar': '#52B69A',      // Teal
-  'Kandeltam': '#34A0A4',             // Medium Teal
-  'Hebei Xing Chemical': '#D9ED92',   // Yellow Green
-  'Hubei Jingchan Chutkan': '#184E77', // Navy Blue
-  'Vishno Barium (V.C.)': '#B5E48C',  // Light Lime
-  'Jiaxinxi Anheng Jianghua': '#1E6091', // Deep Blue
-  'Nippon Chemical Industrial': '#168AAD', // Deep Teal
-  'Sakai Chemical Industry': '#1A759F', // Blue Teal
-  'Others': '#99D98C'                 // Medium Green
+  'Hindustan National Glass': '#52B69A',
+  'Piramal Glass': '#34A0A4',
+  'AGI Glaspac': '#D9ED92',
+  'Borosil Glass Works': '#184E77',
+  'Empire Industries': '#B5E48C',
+  'Asahi India Glass': '#1E6091',
+  'La Opala RG': '#168AAD',
+  'Haldyn Glass': '#1A759F',
+  'Others': '#99D98C'
 }
 
 // Headquarters locations
 const headquarters: Record<string, string> = {
-  'Gaudron Bedstar': 'New York, USA',
-  'Kandeltam': 'London, UK',
-  'Hebei Xing Chemical': 'Hebei, China',
-  'Hubei Jingchan Chutkan': 'Hubei, China',
-  'Vishno Barium (V.C.)': 'Mumbai, India',
-  'Jiaxinxi Anheng Jianghua': 'Jiangsu, China',
-  'Nippon Chemical Industrial': 'Tokyo, Japan',
-  'Sakai Chemical Industry': 'Osaka, Japan',
+  'Hindustan National Glass': 'Kolkata, India',
+  'Piramal Glass': 'Mumbai, India',
+  'AGI Glaspac': 'Hyderabad, India',
+  'Borosil Glass Works': 'Mumbai, India',
+  'Empire Industries': 'Mumbai, India',
+  'Asahi India Glass': 'Gurugram, India',
+  'La Opala RG': 'Kolkata, India',
+  'Haldyn Glass': 'Vadodara, India',
   'Others': 'Various'
 }
 
 // CEOs (simulated names)
 const ceos: Record<string, string> = {
-  'Gaudron Bedstar': 'Michael Anderson',
-  'Kandeltam': 'Sarah Williams',
-  'Hebei Xing Chemical': 'Zhang Wei',
-  'Hubei Jingchan Chutkan': 'Li Ming',
-  'Vishno Barium (V.C.)': 'Rajesh Kumar',
-  'Jiaxinxi Anheng Jianghua': 'Wang Xiaoping',
-  'Nippon Chemical Industrial': 'Takeshi Yamamoto',
-  'Sakai Chemical Industry': 'Hiroshi Tanaka',
+  'Hindustan National Glass': 'Sanjay Somany',
+  'Piramal Glass': 'Vijay Shah',
+  'AGI Glaspac': 'Rajesh Khosla',
+  'Borosil Glass Works': 'Shreevar Kheruka',
+  'Empire Industries': 'Anand Chabria',
+  'Asahi India Glass': 'Suresh Kumar',
+  'La Opala RG': 'Ajit Jhunjhunwala',
+  'Haldyn Glass': 'Pradeep Jain',
   'Others': 'Multiple'
 }
 
 // Year established
 const yearEstablished: Record<string, number> = {
-  'Gaudron Bedstar': 1985,
-  'Kandeltam': 1992,
-  'Hebei Xing Chemical': 2001,
-  'Hubei Jingchan Chutkan': 1998,
-  'Vishno Barium (V.C.)': 1987,
-  'Jiaxinxi Anheng Jianghua': 2003,
-  'Nippon Chemical Industrial': 1978,
-  'Sakai Chemical Industry': 1982,
+  'Hindustan National Glass': 1946,
+  'Piramal Glass': 1984,
+  'AGI Glaspac': 1972,
+  'Borosil Glass Works': 1962,
+  'Empire Industries': 1981,
+  'Asahi India Glass': 1984,
+  'La Opala RG': 1988,
+  'Haldyn Glass': 1965,
   'Others': 0
 }
 
 // Product portfolios
 const portfolios: Record<string, string> = {
-  'Gaudron Bedstar': 'Immunotherapy, Targeted Therapy',
-  'Kandeltam': 'Chemotherapy, Clinical Trials',
-  'Hebei Xing Chemical': 'Generic Drugs, APIs',
-  'Hubei Jingchan Chutkan': 'Traditional Medicine, Oncology',
-  'Vishno Barium (V.C.)': 'Biosimilars, Generics',
-  'Jiaxinxi Anheng Jianghua': 'APIs, Intermediates',
-  'Nippon Chemical Industrial': 'Innovative Drugs, Biologics',
-  'Sakai Chemical Industry': 'Specialty Chemicals, Oncology',
-  'Others': 'Various Products'
+  'Hindustan National Glass': 'Beer Bottles, CSD Bottles, Food & Beverage Containers',
+  'Piramal Glass': 'Pharmaceutical Bottles, Cosmetic Containers, CSD Bottles',
+  'AGI Glaspac': 'Beer Bottles, Liquor Bottles, Food Jars',
+  'Borosil Glass Works': 'Lab Glass, Kitchen Glass, Industrial Glass',
+  'Empire Industries': 'Glass Bottles, Packaging Solutions',
+  'Asahi India Glass': 'Float Glass, Automotive Glass, Container Glass',
+  'La Opala RG': 'Tableware, Opal Glass, Container Glass',
+  'Haldyn Glass': 'Container Glass, Pharmaceutical Glass',
+  'Others': 'Various Glass Products'
 }
 
 // Regional strengths
 const regionalStrengths: Record<string, string> = {
-  'Gaudron Bedstar': 'North America, Europe',
-  'Kandeltam': 'Europe, Asia Pacific',
-  'Hebei Xing Chemical': 'China, Southeast Asia',
-  'Hubei Jingchan Chutkan': 'China, Latin America',
-  'Vishno Barium (V.C.)': 'India, Middle East',
-  'Jiaxinxi Anheng Jianghua': 'China, Africa',
-  'Nippon Chemical Industrial': 'Japan, North America',
-  'Sakai Chemical Industry': 'Japan, Europe',
-  'Others': 'Global'
+  'Hindustan National Glass': 'North India, East India',
+  'Piramal Glass': 'West India, South India',
+  'AGI Glaspac': 'South India, West India',
+  'Borosil Glass Works': 'West India, North India',
+  'Empire Industries': 'West India, South India',
+  'Asahi India Glass': 'North India, West India',
+  'La Opala RG': 'East India, North India',
+  'Haldyn Glass': 'West India, South India',
+  'Others': 'Pan India'
 }
 
 // Market share percentages (must sum to 100)
 const marketShares: Record<string, number> = {
-  'Gaudron Bedstar': 25.0,
-  'Kandeltam': 8.0,
-  'Hebei Xing Chemical': 42.0,
-  'Hubei Jingchan Chutkan': 3.0,
-  'Vishno Barium (V.C.)': 5.0,
-  'Jiaxinxi Anheng Jianghua': 4.0,
-  'Nippon Chemical Industrial': 2.0,
-  'Sakai Chemical Industry': 1.0,
-  'Others': 10.0
+  'Hindustan National Glass': 28.0,
+  'Piramal Glass': 18.0,
+  'AGI Glaspac': 15.0,
+  'Borosil Glass Works': 10.0,
+  'Empire Industries': 7.0,
+  'Asahi India Glass': 6.0,
+  'La Opala RG': 4.0,
+  'Haldyn Glass': 3.0,
+  'Others': 9.0
 }
 
 // Generate strategies based on company type
 function generateStrategies(company: string): string[] {
   const strategyMap: Record<string, string[]> = {
-    'Gaudron Bedstar': ['Innovation Focus', 'M&A Strategy', 'Digital Health'],
-    'Kandeltam': ['Clinical Excellence', 'Partnership Model', 'EU Expansion'],
-    'Hebei Xing Chemical': ['Cost Leadership', 'Volume Growth', 'API Integration'],
-    'Hubei Jingchan Chutkan': ['Traditional Integration', 'Local Markets', 'R&D Investment'],
-    'Vishno Barium (V.C.)': ['Biosimilar Development', 'Emerging Markets', 'Affordability'],
-    'Jiaxinxi Anheng Jianghua': ['Supply Chain', 'Manufacturing Scale', 'Export Focus'],
-    'Nippon Chemical Industrial': ['Technology Innovation', 'Quality Excellence', 'Global Partnerships'],
-    'Sakai Chemical Industry': ['Niche Markets', 'Specialty Focus', 'Research Collaboration'],
-    'Others': ['Diverse Strategies', 'Regional Focus', 'Market Specific']
+    'Hindustan National Glass': ['Capacity Expansion', 'Lightweight Bottles', 'Sustainability'],
+    'Piramal Glass': ['Premium Packaging', 'Export Growth', 'Innovation'],
+    'AGI Glaspac': ['Beer Segment Focus', 'New Plants', 'Cost Optimization'],
+    'Borosil Glass Works': ['Product Diversification', 'Brand Building', 'Technology Upgrade'],
+    'Empire Industries': ['Regional Expansion', 'Quality Focus', 'Customer Partnerships'],
+    'Asahi India Glass': ['Float Glass Leadership', 'Container Growth', 'Joint Ventures'],
+    'La Opala RG': ['Tableware Expansion', 'Premium Segment', 'Distribution Growth'],
+    'Haldyn Glass': ['Pharmaceutical Focus', 'Niche Markets', 'Automation'],
+    'Others': ['Regional Focus', 'Price Competition', 'Market Specific']
   }
-  
+
   return strategyMap[company] || ['Market Development', 'Product Innovation', 'Strategic Partnerships']
 }
 
 // Generate propositions based on company type
 function generatePropositions(company: string): Proposition[] {
   const propositionMap: Record<string, Proposition[]> = {
-    'Gaudron Bedstar': [
-      { title: 'Advanced Immunotherapy Solutions', description: 'Leading-edge CAR-T cell therapy with 95% success rate in clinical trials', category: 'Product Innovation' },
-      { title: 'Personalized Treatment Plans', description: 'Customized treatment protocols based on genetic profiling', category: 'Service Excellence' },
-      { title: 'Global Clinical Network', description: 'Access to 200+ clinical trial sites worldwide', category: 'Market Reach' }
+    'Hindustan National Glass': [
+      { title: 'Largest Manufacturer', description: 'India\'s largest glass bottle manufacturer with 5 plants across the country', category: 'Manufacturing Scale' },
+      { title: 'Sustainable Packaging', description: 'Lightweight bottle technology reducing raw material usage by 20%', category: 'Sustainability' },
+      { title: 'Pan-India Distribution', description: 'Distribution network covering all major beverage markets in India', category: 'Market Reach' }
     ],
-    'Kandeltam': [
-      { title: 'Cost-Effective Chemotherapy', description: 'Generic alternatives at 40% lower cost than branded drugs', category: 'Price Advantage' },
-      { title: 'Regulatory Compliance', description: 'Full EU MDR and FDA compliance with fast-track approval', category: 'Regulatory' },
-      { title: 'Partnership Programs', description: 'Strategic alliances with 50+ European hospitals', category: 'Strategic Alliances' }
+    'Piramal Glass': [
+      { title: 'Premium Packaging Solutions', description: 'Specialty glass for premium beverages and pharmaceutical applications', category: 'Product Innovation' },
+      { title: 'Global Export Leader', description: 'Exports to 50+ countries with international quality certifications', category: 'Export' },
+      { title: 'Custom Design Capability', description: 'In-house mould design and custom bottle shapes for brand differentiation', category: 'Design' }
     ],
-    'Hebei Xing Chemical': [
-      { title: 'Bulk API Manufacturing', description: 'World\'s largest API production capacity with 24/7 operations', category: 'Manufacturing Scale' },
-      { title: 'Supply Chain Integration', description: 'End-to-end supply chain from raw materials to finished products', category: 'Supply Chain' },
-      { title: 'Quality Assurance', description: 'ISO 9001 and cGMP certified with 99.8% quality rating', category: 'Quality Standards' }
+    'AGI Glaspac': [
+      { title: 'Beer Bottle Specialist', description: 'Leading supplier of amber beer bottles to major Indian breweries', category: 'Beer Segment' },
+      { title: 'Capacity Expansion', description: 'New greenfield plant adding 500 TPD capacity by 2025', category: 'Growth' },
+      { title: 'Quality Consistency', description: 'ISO certified with Six Sigma quality management system', category: 'Quality Standards' }
     ],
-    'Hubei Jingchan Chutkan': [
-      { title: 'Traditional Medicine Integration', description: 'Combining ancient Chinese medicine with modern oncology treatments', category: 'Cultural Approach' },
-      { title: 'Local Market Expertise', description: 'Deep understanding of Asian and Latin American healthcare systems', category: 'Market Knowledge' },
-      { title: 'R&D Investment', description: 'Annual R&D investment of $50M in traditional medicine research', category: 'Research & Development' }
+    'Borosil Glass Works': [
+      { title: 'Technology Leadership', description: 'Advanced glass forming technology with European furnace designs', category: 'Technology' },
+      { title: 'Brand Recognition', description: 'Strong consumer brand with premium positioning in Indian market', category: 'Brand Value' },
+      { title: 'Product Diversification', description: 'Portfolio spanning lab glass, kitchen glass, and container glass', category: 'Diversification' }
     ],
-    'Vishno Barium (V.C.)': [
-      { title: 'Biosimilar Development', description: 'First-to-market biosimilars at 60% cost reduction', category: 'Biosimilars' },
-      { title: 'Emerging Market Focus', description: 'Specialized solutions for price-sensitive emerging markets', category: 'Market Strategy' },
-      { title: 'Affordable Healthcare', description: 'Making advanced treatments accessible to underserved populations', category: 'Social Impact' }
+    'Empire Industries': [
+      { title: 'Cost-Effective Production', description: 'Optimized manufacturing costs through process automation', category: 'Cost Leadership' },
+      { title: 'Regional Partnerships', description: 'Strategic tie-ups with regional beverage brands', category: 'Partnerships' },
+      { title: 'Quick Turnaround', description: 'Fast order-to-delivery cycle for seasonal demand spikes', category: 'Service' }
     ],
-    'Jiaxinxi Anheng Jianghua': [
-      { title: 'Export-Optimized Supply Chain', description: 'Streamlined logistics for global distribution with 48-hour delivery', category: 'Logistics' },
-      { title: 'Manufacturing Excellence', description: 'State-of-the-art facilities with automated production lines', category: 'Manufacturing' },
-      { title: 'Quality Control', description: 'Multi-stage QC process ensuring 100% batch consistency', category: 'Quality Assurance' }
+    'Asahi India Glass': [
+      { title: 'Japanese Technology', description: 'Access to Asahi Group\'s global glass manufacturing technology', category: 'Technology' },
+      { title: 'Container Glass Growth', description: 'Expanding container glass division for beer and CSD markets', category: 'Growth Strategy' },
+      { title: 'Sustainability Initiatives', description: 'Cullet recycling programs reducing energy consumption by 30%', category: 'Sustainability' }
     ],
-    'Nippon Chemical Industrial': [
-      { title: 'Technology Innovation', description: 'AI-powered drug discovery platform reducing development time by 40%', category: 'Technology' },
-      { title: 'Quality Excellence', description: 'Zero-defect manufacturing with Six Sigma certification', category: 'Quality Standards' },
-      { title: 'Global Partnerships', description: 'Strategic collaborations with top 10 pharma companies worldwide', category: 'Strategic Partnerships' }
+    'La Opala RG': [
+      { title: 'Premium Tableware', description: 'India\'s leading opal glass tableware manufacturer', category: 'Premium Segment' },
+      { title: 'Distribution Excellence', description: 'Extensive retail and institutional distribution network', category: 'Distribution' },
+      { title: 'Brand Building', description: 'Strong brand equity in premium glass segment', category: 'Branding' }
     ],
-    'Sakai Chemical Industry': [
-      { title: 'Specialty Chemical Solutions', description: 'Custom-formulated specialty chemicals for niche oncology applications', category: 'Specialty Products' },
-      { title: 'Research Collaboration', description: 'Active partnerships with 15 leading research institutions', category: 'Research Partnerships' },
-      { title: 'Niche Market Expertise', description: 'Deep specialization in rare cancer treatments', category: 'Market Specialization' }
+    'Haldyn Glass': [
+      { title: 'Pharmaceutical Expertise', description: 'Specialized glass containers for pharmaceutical industry', category: 'Pharma Focus' },
+      { title: 'Niche Market Leader', description: 'Strong position in specialty glass containers', category: 'Specialization' },
+      { title: 'Quality Certifications', description: 'GMP and ISO certified manufacturing facilities', category: 'Quality' }
     ],
     'Others': [
-      { title: 'Market-Specific Solutions', description: 'Tailored products and services for regional market needs', category: 'Market Adaptation' },
-      { title: 'Regional Focus', description: 'Strong presence in local markets with cultural understanding', category: 'Local Expertise' },
-      { title: 'Diverse Product Portfolio', description: 'Wide range of products covering multiple therapeutic areas', category: 'Product Diversity' }
+      { title: 'Regional Presence', description: 'Strong local market presence with regional manufacturing', category: 'Regional Focus' },
+      { title: 'Price Competitiveness', description: 'Competitive pricing for standard bottle formats', category: 'Price Advantage' },
+      { title: 'Custom Solutions', description: 'Flexible manufacturing for small and medium beverage brands', category: 'Flexibility' }
     ]
   }
-  
+
   return propositionMap[company] || [
     { title: 'Market Development', description: 'Expanding into new markets and segments', category: 'Market Strategy' },
     { title: 'Product Innovation', description: 'Continuous R&D and product development', category: 'Innovation' },

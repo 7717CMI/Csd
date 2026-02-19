@@ -46,12 +46,10 @@ const locationSuffixes = [
 
 // Region-specific prefixes
 const regionPrefixes: Record<string, string[]> = {
-  'North America': ['American', 'United', 'National', 'Regional', 'Metropolitan'],
-  'Latin America': ['Latino', 'Americas', 'Continental', 'Regional', 'National'],
-  'Europe': ['European', 'Continental', 'Regional', 'National', 'Metropolitan'],
-  'Asia Pacific': ['Asia', 'Pacific', 'Regional', 'National', 'Metropolitan'],
-  'Middle East': ['Middle East', 'Regional', 'National', 'Gulf', 'Continental'],
-  'Africa': ['African', 'Continental', 'Regional', 'National', 'Metropolitan']
+  'North India': ['Delhi', 'Lucknow', 'Jaipur', 'Chandigarh', 'National'],
+  'South India': ['Chennai', 'Bangalore', 'Hyderabad', 'Kochi', 'Regional'],
+  'West India': ['Mumbai', 'Pune', 'Ahmedabad', 'Surat', 'Metropolitan'],
+  'East India': ['Kolkata', 'Patna', 'Bhubaneswar', 'Guwahati', 'Regional']
 }
 
 function generateCustomerName(region: string, endUserSegment: string, index: number): string {
@@ -90,12 +88,10 @@ function seededRandom(seed: number): () => number {
 function generateCustomerCount(region: string, endUserSegment: string): number {
   // Base multipliers by region (reflecting market size)
   const regionMultipliers: Record<string, number> = {
-    'North America': 1.2,
-    'Europe': 1.0,
-    'Asia Pacific': 1.3,
-    'Latin America': 0.7,
-    'Middle East': 0.6,
-    'Africa': 0.5
+    'North India': 1.2,
+    'South India': 1.0,
+    'West India': 1.3,
+    'East India': 0.7
   }
   
   // Base multipliers by end user type
@@ -132,12 +128,10 @@ function generateCustomerCount(region: string, endUserSegment: string): number {
  */
 export function generateCustomerIntelligenceData(): CustomerIntelligenceData[] {
   const regions = [
-    'North America',
-    'Latin America',
-    'Europe',
-    'Asia Pacific',
-    'Middle East',
-    'Africa'
+    'North India',
+    'South India',
+    'West India',
+    'East India'
   ]
   
   const endUserSegments = [
@@ -328,18 +322,14 @@ export function parseCustomerIntelligenceFromData(rows: Record<string, any>[]): 
     let normalizedRegion = region || null
     if (region) {
       const lowerRegion = region.toLowerCase()
-      if (lowerRegion.includes('north america') || lowerRegion.includes('usa') || lowerRegion.includes('united states') || lowerRegion.includes('u.s.')) {
-        normalizedRegion = 'North America'
-      } else if (lowerRegion.includes('latin america') || lowerRegion.includes('south america')) {
-        normalizedRegion = 'Latin America'
-      } else if (lowerRegion.includes('europe')) {
-        normalizedRegion = 'Europe'
-      } else if (lowerRegion.includes('asia') || lowerRegion.includes('pacific')) {
-        normalizedRegion = 'Asia Pacific'
-      } else if (lowerRegion.includes('middle east')) {
-        normalizedRegion = 'Middle East'
-      } else if (lowerRegion.includes('africa')) {
-        normalizedRegion = 'Africa'
+      if (lowerRegion.includes('north india') || lowerRegion.includes('delhi') || lowerRegion.includes('uttar pradesh')) {
+        normalizedRegion = 'North India'
+      } else if (lowerRegion.includes('south india') || lowerRegion.includes('tamil nadu') || lowerRegion.includes('karnataka')) {
+        normalizedRegion = 'South India'
+      } else if (lowerRegion.includes('west india') || lowerRegion.includes('maharashtra') || lowerRegion.includes('gujarat')) {
+        normalizedRegion = 'West India'
+      } else if (lowerRegion.includes('east india') || lowerRegion.includes('west bengal') || lowerRegion.includes('bihar')) {
+        normalizedRegion = 'East India'
       } else {
         // Keep original region if it doesn't match known patterns
         normalizedRegion = region
@@ -352,23 +342,17 @@ export function parseCustomerIntelligenceFromData(rows: Record<string, any>[]): 
       for (const key in row) {
         if (key.startsWith('_')) continue
         const value = String(row[key] || '').toLowerCase()
-        if (value.includes('north america') || value.includes('usa') || value.includes('united states')) {
-          normalizedRegion = 'North America'
+        if (value.includes('north india') || value.includes('delhi')) {
+          normalizedRegion = 'North India'
           break
-        } else if (value.includes('latin america') || value.includes('south america')) {
-          normalizedRegion = 'Latin America'
+        } else if (value.includes('south india') || value.includes('tamil nadu')) {
+          normalizedRegion = 'South India'
           break
-        } else if (value.includes('europe')) {
-          normalizedRegion = 'Europe'
+        } else if (value.includes('west india') || value.includes('maharashtra')) {
+          normalizedRegion = 'West India'
           break
-        } else if (value.includes('asia') || value.includes('pacific')) {
-          normalizedRegion = 'Asia Pacific'
-          break
-        } else if (value.includes('middle east')) {
-          normalizedRegion = 'Middle East'
-          break
-        } else if (value.includes('africa')) {
-          normalizedRegion = 'Africa'
+        } else if (value.includes('east india') || value.includes('west bengal')) {
+          normalizedRegion = 'East India'
           break
         }
       }
