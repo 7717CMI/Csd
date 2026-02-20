@@ -21,8 +21,8 @@ export interface CompanyData {
   portfolio: string
   strategies: string[]
   regionalStrength: string
-  overallRevenue: number // in USD Mn
-  segmentalRevenue: number // in USD Mn for 2024
+  overallRevenue: number // in INR Crores
+  segmentalRevenue: number // in INR Crores for 2024
   marketShare: number // percentage
   propositions?: Proposition[] // Dynamic propositions array
 }
@@ -108,8 +108,8 @@ export function parseCompetitiveIntelligenceFromData(rows: Record<string, any>[]
       portfolio: row['Product/Service Portfolio']?.toString() || '',
       strategies: (row['Strategies (comma-separated)']?.toString() || '').split(',').map((s: string) => s.trim()).filter(Boolean),
       regionalStrength: row['Regional Strength']?.toString() || '',
-      overallRevenue: parseFloat(row['Overall Revenue (USD Mn)']?.toString() || revenue.overall.toString()),
-      segmentalRevenue: parseFloat(row['Segmental Revenue (USD Mn)']?.toString() || revenue.segmental.toString()),
+      overallRevenue: parseFloat(row['Overall Revenue (INR Cr)']?.toString() || revenue.overall.toString()),
+      segmentalRevenue: parseFloat(row['Segmental Revenue (INR Cr)']?.toString() || revenue.segmental.toString()),
       marketShare: marketShare,
       propositions: propositions.length > 0 ? propositions : undefined,
       color: color
@@ -148,8 +148,8 @@ export async function loadCompetitiveIntelligenceData(): Promise<CompetitiveInte
           metadata: {
             market: 'Competitive Intelligence Market',
             year: 2024,
-            currency: 'USD',
-            revenue_unit: 'Mn',
+            currency: 'INR',
+            revenue_unit: 'Cr',
             total_companies: companies.length
           },
           companies,
@@ -373,7 +373,7 @@ function generatePropositions(company: string): Proposition[] {
 
 // Generate revenue based on market share
 function generateRevenue(marketShare: number): { overall: number, segmental: number } {
-  // Total market size approximately 5000 USD Mn
+  // Total market size approximately 5000 INR Crores
   const totalMarketSize = 5000
   const segmentalRevenue = (marketShare / 100) * totalMarketSize
   
@@ -576,12 +576,12 @@ export async function getCompanyComparison(): Promise<{
       section: "MARKET PRESENCE"
     },
     {
-      label: "Overall Revenue (USD Mn)",
+      label: "Overall Revenue (INR Cr)",
       values: companies.map(c => c.overallRevenue.toLocaleString()),
       section: "FINANCIAL METRICS"
     },
     {
-      label: "Segmental Revenue (USD Mn), 2024",
+      label: "Segmental Revenue (INR Cr), 2024",
       values: companies.map(c => c.segmentalRevenue.toLocaleString()),
       section: "FINANCIAL METRICS"
     },

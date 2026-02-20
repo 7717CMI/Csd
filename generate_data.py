@@ -358,8 +358,8 @@ def main():
     bt = india_value['By Bottle Type']
     total_2021 = bt['Returnable Glass Bottles (RGB)']['2021'] + bt['Non-Returnable / One-Way Bottles']['2021']
     total_2033 = bt['Returnable Glass Bottles (RGB)']['2033'] + bt['Non-Returnable / One-Way Bottles']['2033']
-    print(f"\nIndia Total Value 2021: {total_2021:.1f} USD Mn")
-    print(f"India Total Value 2033: {total_2033:.1f} USD Mn")
+    print(f"\nIndia Total Value 2021: {total_2021:.1f} INR Crores")
+    print(f"India Total Value 2033: {total_2033:.1f} INR Crores")
 
 
 if __name__ == "__main__":

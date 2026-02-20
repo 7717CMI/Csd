@@ -122,14 +122,13 @@ export function GlobalKPICards() {
       : 0
 
     // Get currency preference
-    const selectedCurrency = currency || data.metadata.currency || 'USD'
+    const selectedCurrency = currency || data.metadata.currency || 'INR'
     const isINR = selectedCurrency === 'INR'
-    
+
     // Values in time_series are already in the unit specified by value_unit/volume_unit
-    // For example, if value_unit is "Million", values are already in millions (e.g., 811.6 means $811.6 Million)
     // No conversion is needed - just display the values with the appropriate unit label
     const unit = filters.dataType === 'value'
-      ? (data.metadata.value_unit || 'Million')
+      ? (data.metadata.value_unit || 'Crores')
       : (data.metadata.volume_unit || 'Units')
 
     // Display values as-is (they're already in the correct unit)
@@ -159,7 +158,7 @@ export function GlobalKPICards() {
       absoluteGrowth: absoluteGrowthDisplay,
       growthPercentage,
       currency: selectedCurrency,
-      unit: isINR ? '' : (unit || 'Million'),
+      unit: unit || 'Crores',
       dataTypeLabel,
       geographyLabel,
       segmentTypeLabel,
@@ -192,21 +191,15 @@ export function GlobalKPICards() {
           {/* Market Size 2025 */}
           <div className="flex items-center gap-2">
             <div className="p-1.5 bg-blue-100 rounded">
-              {kpiData.currency === 'INR' ? (
-                <span className="text-blue-600 font-bold text-lg">₹</span>
-              ) : (
-                <DollarSign className="h-4 w-4 text-blue-600" />
-              )}
+              <span className="text-blue-600 font-bold text-lg">₹</span>
             </div>
             <div>
               <p className="text-[10px] text-black uppercase tracking-wider font-semibold">
                 {kpiData.dataTypeLabel} 2025
               </p>
               <p className="text-base font-bold text-black leading-tight">
-                {kpiData.dataType === 'value' && kpiData.isINR
-                  ? `₹ ${formatIndianNumber(kpiData.marketSize2025)}`
-                  : kpiData.dataType === 'value'
-                  ? `$ ${kpiData.marketSize2025.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ${kpiData.unit}`
+                {kpiData.dataType === 'value'
+                  ? `${kpiData.marketSize2025.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ${kpiData.unit}`
                   : `${kpiData.marketSize2025.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ${kpiData.unit}`}
               </p>
             </div>
@@ -222,10 +215,8 @@ export function GlobalKPICards() {
                 {kpiData.dataTypeLabel} 2033
               </p>
               <p className="text-base font-bold text-black leading-tight">
-                {kpiData.dataType === 'value' && kpiData.isINR
-                  ? `₹ ${formatIndianNumber(kpiData.marketSize2033)}`
-                  : kpiData.dataType === 'value'
-                  ? `$ ${kpiData.marketSize2033.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ${kpiData.unit}`
+                {kpiData.dataType === 'value'
+                  ? `${kpiData.marketSize2033.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ${kpiData.unit}`
                   : `${kpiData.marketSize2033.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ${kpiData.unit}`}
               </p>
             </div>
@@ -256,10 +247,8 @@ export function GlobalKPICards() {
                 Absolute Growth (2026-2033)
               </p>
               <p className="text-base font-bold text-black leading-tight">
-                {kpiData.dataType === 'value' && kpiData.isINR
-                  ? `₹ ${formatIndianNumber(kpiData.absoluteGrowth)}`
-                  : kpiData.dataType === 'value'
-                  ? `$ ${kpiData.absoluteGrowth.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ${kpiData.unit}`
+                {kpiData.dataType === 'value'
+                  ? `${kpiData.absoluteGrowth.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ${kpiData.unit}`
                   : `${kpiData.absoluteGrowth.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ${kpiData.unit}`}
               </p>
               <p className="text-[10px] text-gray-600 mt-0.5">

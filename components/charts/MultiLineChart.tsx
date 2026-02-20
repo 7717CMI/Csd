@@ -144,15 +144,11 @@ export function MultiLineChart({ title, height = 400 }: MultiLineChartProps) {
     )
   }
 
-  const selectedCurrency = currency || data.metadata.currency || 'USD'
-  const isINR = selectedCurrency === 'INR'
-  const currencySymbol = isINR ? '₹' : '$'
-  const unitLabel = isINR ? '' : (data.metadata.value_unit || 'Million')
-  
+  const selectedCurrency = currency || data.metadata.currency || 'INR'
+  const unitLabel = data.metadata.value_unit || 'Crores'
+
   const yAxisLabel = filters.dataType === 'value'
-    ? isINR 
-      ? `Market Value (${currencySymbol})`
-      : `Market Value (${selectedCurrency} ${unitLabel})`
+    ? `Market Value (${selectedCurrency} ${unitLabel})`
     : `Market Volume (${data.metadata.volume_unit})`
 
   // Matrix view should use heatmap instead
@@ -198,15 +194,11 @@ export function MultiLineChart({ title, height = 400 }: MultiLineChartProps) {
             content={({ active, payload, label }) => {
               if (active && payload && payload.length) {
                 const year = label
-                const selectedCurrency = currency || data.metadata.currency || 'USD'
-                const isINR = selectedCurrency === 'INR'
-                const currencySymbol = isINR ? '₹' : '$'
-                const unitText = isINR ? '' : (data.metadata.value_unit || 'Million')
-                
+                const selectedCurrency = currency || data.metadata.currency || 'INR'
+                const unitText = data.metadata.value_unit || 'Crores'
+
                 const unit = filters.dataType === 'value'
-                  ? isINR 
-                    ? currencySymbol
-                    : `${selectedCurrency} ${unitText}`
+                  ? `${selectedCurrency} ${unitText}`
                   : data.metadata.volume_unit
                 
                 return (
